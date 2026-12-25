@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKHS Engineering Services SMC Pvt Ltd — General Order & Procurement</title>
+  <meta name="description" content="SKHS Engineering Services SMC Pvt Ltd is a SECP-registered general order supplier in Islamabad, Pakistan providing procurement, IT equipment, construction materials, PPE, and institutional supplies." />
+  <link rel="icon" type="image/png" href="Favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #07080a;
+      --bg-elevated: #0e1015;
+      --bg-card: rgba(18, 21, 29, 0.72);
+      --gold: #f5b800;
+      --gold-bright: #ffd02e;
+      --gold-dim: rgba(245, 184, 0, 0.14);
+      --text: #f3f5f8;
+      --text-muted: #9aa3b2;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 184, 0, 0.35);
+      --radius: 18px;
+      --transition: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ambient 3D Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(7, 8, 10, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s var(--transition);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: #07080a;
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(245, 184, 0, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Page Sections (SPA + Hash Routing for GitHub Pages) */
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.45s var(--transition);
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold-bright), #e08e00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #07080a;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.25s var(--transition), box-shadow 0.25s var(--transition);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 184, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* 3D Tilt Hero Visual Card */
+    .hero-visual {
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-elevated);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 184, 0, 0.15);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .tilt-card img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.84);
+    }
+
+    .tilt-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,8,10,0.12) 0%, rgba(7,8,10,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      transform: translateZ(36px);
+    }
+
+    .tilt-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .tilt-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 4rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s var(--transition), border-color 0.3s var(--transition);
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+    }
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Section Headers */
+    .section-head {
+      margin-bottom: 2.2rem;
+      max-width: 66ch;
+    }
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      margin-bottom: 0.65rem;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--transition), border-color 0.35s var(--transition), box-shadow 0.35s var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+      border-color: var(--border-gold);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .service-img-wrap {
+      height: 165px;
+      overflow: hidden;
+      position: relative;
+      background: #12151d;
+    }
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--transition);
+    }
+    .service-card:hover .service-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .service-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+    .service-body h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+    }
+    .service-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .about-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .secp-banner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .secp-banner strong {
+      color: var(--gold-bright);
+      display: block;
+      font-size: 0.98rem;
+    }
+    .secp-banner span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Contact Section (NO FORMS) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: transform 0.3s var(--transition), border-color 0.3s var(--transition);
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+    }
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .contact-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-value:hover {
+      color: var(--gold-bright);
+    }
+
+    .copy-btn {
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 8, 10, 0.88);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .footer-links button:hover {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: inline-flex; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: #0a0c10;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem;
+      }
+      nav.open { display: flex; }
+      .brand-badge { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+    <header>
+      <div class="nav-inner">
+        <a href="#home" class="brand-link" onclick="navigateTo('home'); return false;">
+          <img src="Logo.png" alt="SKHS Engineering Services SMC Pvt Ltd Logo" class="brand-logo" />
+          <span class="brand-badge">SECP Registered</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+
+        <nav id="main-nav">
+          <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">Home</button>
+          <button class="nav-btn" data-page="about" onclick="navigateTo('about')">About</button>
+          <button class="nav-btn" data-page="services" onclick="navigateTo('services')">Services</button>
+          <button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME PAGE -->
+      <section id="page-home" class="page-section active">
+        <div class="container">
+          <div class="hero">
+            <div>
+              <div class="eyebrow"><span class="dot"></span> Islamabad, Pakistan • General Order &amp; Procurement</div>
+              <h1>Precision Sourcing &amp; <span>Industrial Supply</span> Across Industries</h1>
+              <p>
+                <strong>SKHS Engineering Services</strong> is a general order supplier providing reliable procurement and supply solutions across multiple industries. We specialize in sourcing quality products, equipment, and materials at competitive prices, ensuring timely delivery and customer satisfaction.
+              </p>
+              <div class="cta-row">
+                <button class="btn-primary" onclick="navigateTo('services')">Explore 11 Service Lines →</button>
+                <button class="btn-secondary" onclick="navigateTo('contact')">Direct Contact Details</button>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="tilt-card" id="hero-tilt">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" alt="Industrial logistics and procurement warehouse" />
+                <div class="tilt-overlay">
+                  <div class="tilt-tag">SECP Registered • SMC Pvt Ltd</div>
+                  <div class="tilt-title">End-to-End Institutional &amp; Engineering Fulfillment</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">11+</div>
+              <div class="stat-label">Core Supply Categories</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">SECP</div>
+              <div class="stat-label">Registered Entity</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">B2B &amp; Gov</div>
+              <div class="stat-label">Bulk &amp; Institutional Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">Islamabad</div>
+              <div class="stat-label">Nationwide Dispatch Hub</div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Featured Supply Capabilities</h2>
+            <p>From IT hardware and office infrastructure to civil materials and PPE, we streamline multi-category tenders and direct orders.</p>
+          </div>
+
+          <div class="services-grid" id="home-featured-services"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT PAGE -->
+      <section id="page-about" class="page-section">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <div class="eyebrow"><span class="dot"></span> About SKHS</div>
+              <h2>Built on Compliance, Sourcing Speed &amp; Reliability</h2>
+              <p style="color: var(--text-muted); margin-top: 1rem;">
+                SKHS Engineering Services SMC Pvt Ltd operates out of Islamabad, Pakistan as a trusted general order supplier supporting corporate offices, engineering contractors, educational institutions, and public-sector entities.
+              </p>
+              <p style="color: var(--text-muted); margin-top: 0.9rem;">
+                Our procurement model focuses on verified vendor vetting, transparent specifications, competitive pricing, and dependable delivery schedules—eliminating fragmented sourcing bottlenecks.
+              </p>
+
+              <div class="secp-banner">
+                <img src="Favicon.png" alt="SKHS Favicon" style="width: 44px; height: 44px; border-radius: 8px;" />
+                <div>
+                  <strong>Registered with SECP</strong>
+                  <span>SKHS Engineering Services SMC Pvt Ltd • Islamabad, Pakistan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-panel">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Engineering and construction supply operations" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 1.25rem;" />
+              <h3 style="margin-bottom: 0.6rem;">Why Partner With SKHS</h3>
+              <ul style="list-style: none; display: grid; gap: 0.65rem; color: var(--text-muted); font-size: 0.95rem;">
+                <li>✦ Multi-industry catalog under a single general order contract</li>
+                <li>✦ Quality-inspected OEM hardware, materials, and consumables</li>
+                <li>✦ Competitive bulk &amp; institutional rate structuring</li>
+                <li>✦ Responsive direct executive coordination</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES PAGE -->
+      <section id="page-services" class="page-section">
+        <div class="container" style="padding-top: 3rem;">
+          <div class="section-head">
+            <div class="eyebrow"><span class="dot"></span> Complete Catalog</div>
+            <h2>Procurement &amp; Supply Services</h2>
+            <p>All eleven core supply verticals offered by SKHS Engineering Services SMC Pvt Ltd.</p>
+          </div>
+          <div class="services-grid" id="all-services-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT PAGE (Strictly No Forms) -->
+      <section id="page-contact" class="page-section">
+        <div class="container">
+          <div class="section-head" style="padding-top: 3rem;">
+            <div class="eyebrow"><span class="dot"></span> Direct Channels</div>
+            <h2>Contact SKHS Engineering Services</h2>
+            <p>Connect directly with our leadership and procurement desk via email or visit our operations base in Islamabad.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-label">Executive Email</div>
+              <a href="mailto:ceo@skhsengineering.com" class="contact-value">ceo@skhsengineering.com</a>
+              <div>
+                <button class="copy-btn" onclick="copyEmail(this)">Copy Email Address</button>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Islamabad, Pakistan</div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                Serving federal, institutional, and commercial clients nationwide.
+              </p>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-label">Registration Status</div>
+              <div class="contact-value">Registered with SECP</div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                SKHS Engineering Services SMC Pvt Ltd
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <img src="Favicon.png" alt="SKHS" style="width: 34px; height: 34px; border-radius: 6px;" />
+          <div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.98rem;">SKHS Engineering Services SMC Pvt Ltd</div>
+            <div style="color: var(--text-muted); font-size: 0.84rem;">Registered with SECP • Islamabad, Pakistan • ceo@skhsengineering.com</div>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <button onclick="navigateTo('home')">Home</button>
+          <button onclick="navigateTo('about')">About</button>
+          <button onclick="navigateTo('services')">Services</button>
+          <button onclick="navigateTo('contact')">Contact</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SERVICES = [
+      {
+        title: "General Order Supply",
+        desc: "Comprehensive multi-sector order fulfillment tailored to corporate tenders and recurring operational demands.",
+        img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "IT Equipment & Computer Accessories",
+        desc: "Workstations, laptops, networking gear, displays, storage drives, and enterprise peripherals.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Office Equipment & Furniture",
+        desc: "Ergonomic seating, executive desks, conference tables, filing systems, and commercial appliances.",
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Stationery & Office Supplies",
+        desc: "Archival paper, toners, writing instruments, binding materials, and daily workspace essentials.",
+        img: "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Construction Materials & Supplies",
+        desc: "Structural steel, cement, aggregates, fasteners, electrical conduits, and site-ready building goods.",
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Paints & Allied Products",
+        desc: "Architectural coatings, industrial primers, epoxy finishes, thinners, and surface preparation tools.",
+        img: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Safety Equipment & Protective Gear (PPE)",
+        desc: "Hard hats, high-visibility vests, safety footwear, respirators, gloves, and fall-protection kits.",
+        img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Uniforms & Corporate Apparel",
+        desc: "Custom-stitched staff uniforms, field coveralls, polos, outerwear, and branded workwear.",
+        img: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Cleaning & Janitorial Supplies",
+        desc: "Commercial disinfectants, floor care chemicals, dispensers, microfiber systems, and sanitation gear.",
+        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Customized Procurement Solutions",
+        desc: "Spec-driven sourcing, vendor consolidation, import coordination, and project-specific bill-of-quantities.",
+        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Bulk & Institutional Supplies",
+        desc: "High-volume replenishment for universities, hospitals, ministries, and multi-site enterprises.",
+        img: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function renderServiceCard(service, index) {
+      const num = String(index + 1).padStart(2, "0");
+      return `
+        <article class="service-card">
+          <div class="service-img-wrap">
+            <img src="${service.img}" alt="${service.title}" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <div>
+              <div class="service-num">SERVICE ${num}</div>
+              <h3>${service.title}</h3>
+              <p>${service.desc}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    document.getElementById("home-featured-services").innerHTML =
+      SERVICES.slice(0, 6).map(renderServiceCard).join("");
+    document.getElementById("all-services-grid").innerHTML =
+      SERVICES.map(renderServiceCard).join("");
+
+    function navigateTo(page) {
+      const validPages = ["home", "about", "services", "contact"];
+      const target = validPages.includes(page) ? page : "home";
+
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("page-" + target).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === target);
+      });
+
+      window.location.hash = target;
+      document.getElementById("main-nav").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMenu() {
+      document.getElementById("main-nav").classList.toggle("open");
+    }
+
+    function copyEmail(btn) {
+      navigator.clipboard.writeText("ceo@skhsengineering.com").then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      });
+    }
+
+    // 3D Tilt on Hero Card
+    const tiltCard = document.getElementById("hero-tilt");
+    if (tiltCard) {
+      tiltCard.addEventListener("mousemove", (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      });
+      tiltCard.addEventListener("mouseleave", () => {
+        tiltCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+
+    // Three.js 3D Industrial Gear & Wireframe Backdrop
+    (function initThreeBackground() {
+      const canvas = document.getElementById("bg-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 9;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf5b800,
+        metalness: 0.7,
+        roughness: 0.25,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
+      });
+
+      const gear = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.35, 14, 36), goldMat);
+      gear.position.set(3.4, 0.6, -2);
+      scene.add(gear);
+
+      const poly = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.4, 0),
+        new THREE.MeshBasicMaterial({ color: 0xf5b800, wireframe: true, transparent: true, opacity: 0.16 })
+      );
+      poly.position.set(-4.2, -1.5, -1.5);
+      scene.add(poly);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+      scene.add(ambient);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener("mousemove", (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        gear.rotation.z += 0.0025;
+        gear.rotation.x = 0.45 + mouseY * 0.4;
+        gear.rotation.y = -0.35 + mouseX * 0.4;
+
+        poly.rotation.x += 0.004;
+        poly.rotation.y += 0.003;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // Restore hash route on load
+    window.addEventListener("DOMContentLoaded", () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash) navigateTo(hash);
+    });
+  </script>
+</body>
+</html>
